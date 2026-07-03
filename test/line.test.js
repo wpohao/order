@@ -25,5 +25,5 @@ test('pushMessage 送出正確的 request', async () => {
 test('LINE 回非 2xx 時丟錯並帶 status', async () => {
   const fakeFetch = async () => ({ ok: false, status: 401, text: async () => 'Unauthorized' });
   const client = createLineClient({ token: 'bad', groupId: 'G123', fetchImpl: fakeFetch });
-  await assert.rejects(() => client.pushMessage('x'), /401/);
+  await assert.rejects(() => client.pushMessage('x'), /401.*Unauthorized/);
 });
