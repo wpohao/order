@@ -10,7 +10,8 @@ export function createApp({ lineClient }) {
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
   app.post('/send', async (req, res) => {
-    const message = (req.body?.message ?? '').trim();
+    const raw = req.body?.message;
+    const message = typeof raw === 'string' ? raw.trim() : '';
     if (!message) {
       return res.status(400).json({ ok: false, error: '訊息不可為空' });
     }

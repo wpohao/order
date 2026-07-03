@@ -63,3 +63,19 @@ test('POST /send push 失敗時回 500', async () => {
     server.close();
   }
 });
+
+test('POST /send 非字串訊息回 400 而非崩潰', async () => {
+  const { server, base } = await startApp({ pushMessage: async () => {} });
+  try {
+    const res = await fetch(`${base}/send`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 42 }),
+    });
+    assert.equal(res.status, 400);
+    const json = await res.json();
+    assert.equal(json.ok, false);
+  } finally {
+    server.close();
+  }
+});
